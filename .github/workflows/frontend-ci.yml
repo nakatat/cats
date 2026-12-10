@@ -40,7 +40,7 @@ jobs:
             - name: Set up Node.js 22
               uses: actions/setup-node@v6
               with:
-                  node-version: "22"
+                  node-version-file: apps/web/.node-version
                   package-manager-cache: false
 
             - name: Get pnpm store path
@@ -97,7 +97,7 @@ jobs:
             - name: Set up Node.js 22
               uses: actions/setup-node@v6
               with:
-                  node-version: "22"
+                  node-version-file: apps/web/.node-version
                   package-manager-cache: false
 
             - name: Get pnpm store path
@@ -176,7 +176,7 @@ jobs:
             - name: Set up Node.js 22
               uses: actions/setup-node@v6
               with:
-                  node-version: "22"
+                  node-version-file: apps/web/.node-version
                   package-manager-cache: false
 
             - name: Get pnpm store path
@@ -238,7 +238,7 @@ jobs:
             - name: Set up Node.js 22
               uses: actions/setup-node@v6
               with:
-                  node-version: "22"
+                  node-version-file: apps/web/.node-version
                   package-manager-cache: false
             - name: Pull Vercel production environment information
               run: pnpm dlx vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
