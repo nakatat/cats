@@ -58,8 +58,9 @@ PRには、原因、変更目的、変更範囲、実行した確認コマンド
 
 このリポジトリのGitHub Actionsは次の条件で動作する。
 
-- API CIは `apps/api/**` またはAPIワークフローの変更を含むpushで、Spotless確認とMavenテストを実行する。
-- フロントエンドCIは対象パスのpushまたはPRで、quality、component、E2Eの確認を実行する。
+- API CIは `apps/api/**` またはAPIワークフローの変更を含むpushと、すべてのPRで、Spotless確認とMavenテストを実行する。
+- フロントエンドCIは対象パスのpushと、すべてのPRで、quality、component、E2Eの確認を実行する。
+- mainのRulesetで必須となる4チェックは、変更パスにかかわらずPRで実行する。PRトリガーをパスで絞ると、未実行の必須チェックがマージを妨げる。
 - `main` へのpushでは、成功したCIの後にAPIはRender、フロントエンドはVercelへのデプロイ処理が実行される。
 
 そのため、PRのGitHub Actionsが成功していること、レビューで問題がないことを確認してから `main` にマージする。CIが失敗した場合は、原因を修正して再確認するまでマージしない。

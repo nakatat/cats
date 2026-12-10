@@ -8,11 +8,6 @@ on:
             - "compose.yaml"
             - ".github/workflows/frontend-ci.yml"
     pull_request:
-        paths:
-            - "apps/web/**"
-            - "apps/api/**"
-            - "compose.yaml"
-            - ".github/workflows/frontend-ci.yml"
 
 permissions:
     contents: read

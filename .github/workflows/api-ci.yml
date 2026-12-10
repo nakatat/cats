@@ -5,6 +5,7 @@ on:
     paths:
       - 'apps/api/**'
       - '.github/workflows/api-ci.yml'
+  pull_request:
 
 permissions:
   contents: read
