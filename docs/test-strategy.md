@@ -98,6 +98,8 @@ MVP では公開 API の信頼性を優先し、成功レスポンスと代表�
 
 ## 7. CIでの現在の実行内容
 
+- mainの必須チェックを満たすため、API CIとFrontend CIは変更パスによらずすべてのPRで実行する。push時のパス条件は維持する。
+
 - Backend CIの `test` jobでは、`mvn spotless:check` と `mvn test` を実行する。`main` への
   pushで成功した場合は、同じworkflowのdeploy jobがRender deploy hookを呼び出す
 - Frontend CIでは次のJobを分離して実行する。

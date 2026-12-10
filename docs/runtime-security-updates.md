@@ -1,6 +1,7 @@
 # Java / Node.js のセキュリティ更新
 
-対象: [Issue #3](https://github.com/nakatat/cats/issues/3)。確認日: 2026-11-12。
+対象: [Issue #3](https://github.com/nakatat/cats/issues/3)（2026-11-12）、
+[Issue #5](https://github.com/nakatat/cats/issues/5)（2026-12-10）。
 Java 21 / Node.js 22 のメジャーバージョンは維持する。
 
 ## 採用するイメージ
@@ -10,8 +11,11 @@ API のビルド・開発用 JDK と実行用 JRE は Temurin `21.0.13+9` を使
 Maven `3.9.11` の公式イメージは再取得しても JDK `21.0.9+10` だったため、
 `/usr/share/maven` のツール本体だけをコピーし、修正版 JDK で実行する。
 
-Web の Dockerfile の全ステージは Node.js `22.23.5` の Bookworm slim を使う。
-10月の基準版 `22.23.4` に加え、11月11日の同じ22系のセキュリティ更新を含む。
+Web の Dockerfile の全ステージは Node.js `22.24.0` の Bookworm slim を使う。
+2026-12-09 のセキュリティ更新（最大深刻度 High）を含む。
+公式イメージの multi-platform digest を固定する。
+GitHub Actions は `apps/web/.node-version` を参照し、Dev Container の Node feature も
+同じパッチ版を指定する。今後の更新ではこれらの指定を揃える。
 Vercel のプロジェクト設定と `package.json` の `engines.node` は `22.x` を維持する。
 
 digest を固定したイメージには、タグの再取得だけでは将来の更新は入らない。
@@ -80,7 +84,7 @@ Vercel はビルドと Functions のマイナー・パッチ更新を管理す�
 
 eMudhra の証明書更新は既存デプロイにも再デプロイなしで適用される。
 一方、Brotli の告知は10月28日11時 PT 以降の新しいデプロイで修正版を使うとしており、
-既存プロジェクトの再デプロイも案内しているため、今回の本番 Web も再デプロイして確認する。
+既存プロジェクトの再デプロイも案内していたため、2026-11-12 の本番 Web を再デプロイした。
 ビルドの `node -v` と Function 内の `process.version` は別々の証拠として扱う。
 
 - [Render のデプロイ](https://render.com/docs/deploys)
@@ -110,3 +114,26 @@ eMudhra の証明書更新は既存デプロイにも再デプロイなしで適
   実行ランタイムの修正適用は、Vercel の新規デプロイに関する公式告知と再デプロイ完了を根拠にしている。
 - 上記の本番再デプロイに、PR 内の Dockerfile 固定変更はまだ含まれない。
   ビルド用 JDK の固定を含むリポジトリ変更の反映は、PR のレビュー・マージ後に行う。
+
+## 2026-12-10 の Node.js 更新（Issue #5）
+
+- [Node.js 2026年12月セキュリティ更新](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)
+- [Node.js 22.24.0](https://nodejs.org/en/blog/release/v22.24.0)
+
+HTTP/2・TLS・暗号処理などの修正を含む。Java や pnpm、アプリケーション依存は今回変更しない。
+Docker Hub で `node:22.24.0-bookworm-slim` の index digest
+`sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070` を確認した。
+開発用イメージ（linux/arm64）と公式イメージ（linux/amd64）の Node.js はともに `v22.24.0`。
+ローカルの nvm では 22.24.0 のインストール済みバイナリを確認した。既存シェルで旧版が
+選択されている場合は `nvm use "$(cat apps/web/.node-version)"` を実行して確認する。
+Dev Container は再構築後に `node --version` を確認する。
+Node.js `v22.24.0` / pnpm `10.15.0` の隔離した Linux コンテナで `vscode` ユーザーにより
+既存 lockfile の install、format:check、lint、typecheck、unit test（49件）、production build が成功した。
+
+Vercel のプロジェクト設定は `22.x`。更新前の最新 production deployment は
+`dpl_D9PtvuQARyyS6kpGyGweunhTadAM`（main の `b458311`、prebuilt、READY）で、
+その Vercel ビルドログに Node.js のパッチ版は記録されていない。
+12月の更新に対する Vercel 固有の公式告知は確認できていない。
+今回の修正を main にマージした後、CI のビルド版と新しい production deployment の
+状態・公開ページを確認する。Functions の実行版は別途確認し、確認できない場合は
+パッチ適用済みと断定しない。
